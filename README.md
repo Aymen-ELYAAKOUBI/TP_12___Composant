@@ -1,56 +1,26 @@
-# TP 12 : Composants Android & Tests UI avec Espresso
+# Android application testing — TP12
 
-Bienvenue dans le dépôt du **TP 12** du module **Composant Android (M205)** (Filière : Développement Mobile).
+An Android Studio practical project with a Kotlin activity, XML layout and both local and instrumented test source sets, including an Espresso UI test.
 
-Ce TP porte sur l'apprentissage et la mise en pratique des **tests d'interface utilisateur (UI Testing)** sous Android en utilisant la bibliothèque **Espresso**.
+## Repository contents
 
----
+- `MainActivity.kt` — application activity.
+- `activity_main.xml` — screen layout.
+- `app/src/test/` — local unit tests.
+- `app/src/androidTest/` — instrumented and Espresso tests.
 
-## 🎯 Résumé Simple et Clair du TP
+## Technology stack
 
-### 1. Qu'est-ce qu'Espresso ?
-Espresso est la bibliothèque officielle d'Android pour tester l'interface graphique (UI) de manière synchrone et robuste. Elle permet de :
-- **Trouver des éléments** à l'écran (`onView(withId(...))`).
-- **Effectuer des actions** sur ces éléments (`perform(click())`, `perform(typeText(...))`).
-- **Vérifier des assertions** (`check(matches(...))`).
+Kotlin, Android SDK, AndroidX Test, Espresso, Gradle
 
-### 2. Les Concepts Clés du TP (QCM Corrigé)
-- **`onView()`** : Permet d'identifier et de cibler un composant de l'interface utilisateur.
-- **`perform()`** : Exécute une action sur la vue (clic, saisie de texte, effacement du clavier, etc.).
-- **`check()`** : Vérifie l'état ou le contenu d'une vue.
-- **`ActivityScenarioRule`** : Lance l'activité testée et gère son cycle de vie (création, destruction) automatiquement pendant les tests instrumentés.
-- **`matches(isDisplayed())`** : Vérifie qu'un élément est bien visible à l'écran.
-- **`matches(withText(...))`** : Vérifie le texte affiché dans un `TextView` ou `Button`.
+## Run locally
 
----
+Open the project in Android Studio and run it on an emulator or device. Run local tests with `./gradlew test` and connected Android tests with `./gradlew connectedAndroidTest` (use `gradlew.bat` on Windows).
 
-## 🛠️ Implémentation Pratique dans ce Projet
+## Project notes
 
-Le projet contient un exemple concret d'application interactive avec son test Espresso associé :
+This README describes the repository's visible implementation and setup. Device-specific behaviour, external service configuration and runtime permissions should be verified in the target environment.
 
-1. **Interface Utilisateur ([activity_main.xml](app/src/main/res/layout/activity_main.xml))** :
-   - Un `EditText` pour entrer un nom.
-   - Un `Button` de validation.
-   - Un `TextView` affichant un message de bienvenue personnalisé.
+## Author
 
-2. **Code Logique ([MainActivity.kt](app/src/main/java/com/example/tp_12___composant/MainActivity.kt))** :
-   - Récupère la saisie de l'utilisateur lors du clic sur le bouton et met à jour le texte du `TextView`.
-
-3. **Tests UI Espresso ([MainActivityEspressoTest.kt](app/src/androidTest/java/com/example/tp_12___composant/MainActivityEspressoTest.kt))** :
-   - Test 1 : Vérifie que tous les composants initiaux sont affichés correctement.
-   - Test 2 : Simule la saisie d'un nom ("Alice"), clique sur le bouton, et vérifie que le message `"Bonjour, Alice !"` s'affiche.
-   - Test 3 : Teste le comportement lorsque le champ est vide.
-
----
-
-## 🚀 Comment Lancer les Tests
-
-1. Ouvrez le projet dans **Android Studio**.
-2. Connectez un appareil Android physique ou lancez un Émulateur (AVD).
-3. Exécutez les tests instrumentés via Gradle :
-   ```bash
-   ./gradlew connectedAndroidTest
-   ```
-
----
-*Réalisé dans le cadre du cursus de Développement Mobile (OFPPT).*
+Aymen ELYAAKOUBI · [GitHub](https://github.com/Aymen-ELYAAKOUBI)
